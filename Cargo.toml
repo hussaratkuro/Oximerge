@@ -1,0 +1,19 @@
+[package]
+name = "oximerge"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Meld-style two- and three-way file and folder comparison that follows the HyDE wallbash theme"
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+eframe = "0.37.0"
+image = { version = "0.25.10", default-features = false, features = ["png"] }
+serde_json = "1.0.154"
+
+[profile.release]
+lto = "thin"
+strip = true
+
+[profile.dev.package."*"]
+opt-level = 2
