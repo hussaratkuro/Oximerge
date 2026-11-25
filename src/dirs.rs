@@ -95,7 +95,7 @@ fn children(paths: &[Option<PathBuf>], progress: &AtomicUsize) -> (Vec<Node>, Op
             let (mut kids, mut err, mut state) = (vec![], None, if all { State::Same } else { State::Missing });
             let links: Vec<bool> = meta.iter().take(n).flatten().map(|m| m.is_link).collect();
             if dirs.iter().all(|d| *d) && links.iter().any(|l| *l) {
-                // Linked folders aren't entered (they can loop); same target counts as the same.
+                // linked folders aren't entered (they can loop); same target counts as the same.
                 if all {
                     let targets: Vec<_> = sub.iter().flatten().map(|p| std::fs::read_link(p).ok()).collect();
                     if targets.windows(2).any(|w| w[0] != w[1]) {

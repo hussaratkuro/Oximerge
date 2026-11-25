@@ -20,7 +20,7 @@ pub fn lcs<T: PartialEq>(a: &[T], b: &[T]) -> Vec<(usize, usize)> {
     out
 }
 
-// The trace costs O(D²) memory, so past this many edits the middle
+// the trace costs O(D²) memory, so past this many edits the middle
 // is shown as one changed block; switch to linear-space Myers if that bites.
 const D_MAX: i32 = 3000;
 
