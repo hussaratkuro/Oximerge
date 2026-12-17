@@ -4,6 +4,7 @@
 mod app;
 mod diff;
 mod dirs;
+mod sysfont;
 mod theme;
 mod views;
 
